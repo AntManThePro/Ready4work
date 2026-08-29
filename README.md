@@ -1,6 +1,4 @@
-# Ready4work
-
-# KEC Recruiting Hub
+# Hood Boss KEC Recruiting Hub
 
 A mobile\-first recruiting and role\-explainer microsite for a commercial **Kitchen Exhaust Cleaning &#40;KEC&#41;** operation\.
 
