@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0f14" />
+  <meta name="description" content="Mobile-first recruiting and role-explainer microsite for a commercial Kitchen Exhaust Cleaning operation." />
+  <link rel="icon" type="image/x-icon" href="icons/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/favicon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/favicon-512.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <title>KEC Recruiting Hub</title>
+  <style>
+    :root {
+      --bg: #071015;
+      --panel: #0d1820;
+      --panel-2: #101f29;
+      --text: #eef7f7;
+      --muted: #98a9b3;
+      --line: #22343e;
+      --green: #00ff87;
+      --cyan: #60efff;
+      --pink: #ff0080;
+      --yellow: #ffcc00;
+      --danger: #ff5d73;
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(96,239,255,.08), transparent 30%),
+        radial-gradient(circle at top right, rgba(0,255,135,.08), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    a { color: inherit; }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+
+    .shell { width: min(1180px, calc(100% - 28px)); margin: 0 auto; }
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(7,16,21,.82);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .nav-inner {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand { display: flex; gap: 10px; align-items: center; min-width: 0; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 12px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--green), var(--cyan));
+      color: #04110b; font-weight: 900;
+      box-shadow: 0 0 30px rgba(0,255,135,.18);
+    }
+    .brand-copy { min-width: 0; }
+    .brand-copy strong { display:block; font-size: .95rem; }
+    .brand-copy span { display:block; color: var(--muted); font-size: .78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-actions { display:flex; gap:10px; flex-wrap: wrap; justify-content: flex-end; }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
+      border-radius: 12px;
+      min-height: 44px;
+      padding: 0 15px;
+      font-weight: 800;
+      transition: .2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: #39505d; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--green), var(--cyan));
+      color: #03100b;
+      border: 0;
+    }
+    .btn-ghost { background: transparent; }
+
+    .hero { padding: 48px 0 28px; }
+    .hero-grid {
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,.01));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-main { padding: 28px; overflow:hidden; position:relative; }
+    .hero-main::after {
+      content:""; position:absolute; inset:auto -100px -120px auto;
+      width: 280px; height:280px; border-radius:50%;
+      background: radial-gradient(circle, rgba(0,255,135,.22), transparent 62%);
+      pointer-events:none;
+    }
+    .eyebrow {
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: .76rem;
+      font-weight: 900;
+    }
+    h1 {
+      margin: 8px 0 12px;
+      font-size: clamp(2.5rem, 6vw, 5.7rem);
+      line-height: .95;
+      letter-spacing: -.055em;
+      max-width: 10ch;
+    }
+    .hero-main .lead { max-width: 62ch; color:#c7d6dc; font-size: clamp(1.02rem, 2.2vw, 1.22rem); }
+    .hero-cta { display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+
+    .stat-grid { display:grid; grid-template-columns: repeat(2,1fr); gap:12px; padding:18px; }
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      min-height: 116px;
+    }
+    .stat .k { color:var(--muted); font-size:.75rem; text-transform:uppercase; letter-spacing:.1em; font-weight:800; }
+    .stat .v { margin-top:7px; font-size:1.15rem; font-weight:900; line-height:1.15; }
+    .stat .s { margin-top:6px; color:var(--muted); font-size:.84rem; }
+
+    .section { padding: 28px 0; }
+    .section-head { margin-bottom:16px; }
+    .section-head h2 { margin:0; font-size:clamp(1.7rem,3.5vw,2.6rem); letter-spacing:-.03em; }
+    .section-head p { color:var(--muted); max-width:70ch; }
+
+    .pitch {
+      padding: 22px;
+      display:grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items:center;
+    }
+    .pitch p { font-size:1.05rem; margin:6px 0 0; }
+
+    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+    .info { padding:20px; }
+    .info h3 { margin:6px 0 8px; font-size:1.15rem; }
+    .info p { color:var(--muted); margin:0; }
+    .badge { display:inline-flex; align-items:center; min-height:30px; padding:0 10px; border-radius:999px; font-size:.75rem; font-weight:900; border:1px solid var(--line); }
+    .b-green { color:var(--green); background:rgba(0,255,135,.08); }
+    .b-cyan { color:var(--cyan); background:rgba(96,239,255,.08); }
+    .b-pink { color:#ff74ba; background:rgba(255,0,128,.08); }
+    .b-yellow { color:var(--yellow); background:rgba(255,204,0,.08); }
+
+    .flow {
+      display:grid;
+      grid-template-columns: repeat(8, minmax(120px,1fr));
+      gap: 10px;
+      overflow-x:auto;
+      padding-bottom:4px;
+    }
+    .flow-step {
+      min-width: 130px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius:16px;
+      padding:16px;
+      position:relative;
+    }
+    .flow-step strong { display:block; }
+    .flow-step span { color:var(--muted); font-size:.8rem; }
+
+    .role-card { padding:20px; }
+    .role-card ul { margin:14px 0 0; padding-left:18px; color:#c6d3d8; }
+    .role-card li { margin:8px 0; }
+
+    .proof-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:14px; }
+    .proof-list { padding:22px; }
+    .proof-row { display:flex; gap:12px; padding:12px 0; border-bottom:1px solid rgba(255,255,255,.06); }
+    .proof-row:last-child { border-bottom:0; }
+    .dot { width:12px; height:12px; border-radius:50%; flex:0 0 auto; margin-top:6px; }
+
+    .candidate { padding:22px; }
+    .candidate form { display:grid; gap:12px; }
+    label { display:grid; gap:6px; font-weight:800; font-size:.9rem; }
+    input, textarea, select {
+      width:100%;
+      min-height:46px;
+      color:var(--text);
+      background:#091218;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:11px 12px;
+      outline:none;
+    }
+    textarea { min-height:110px; resize:vertical; }
+    input:focus, textarea:focus, select:focus { border-color:var(--cyan); box-shadow:0 0 0 3px rgba(96,239,255,.08); }
+
+    .timeline { display:grid; gap:10px; }
+    .timeline-item { display:grid; grid-template-columns:34px 1fr; gap:12px; align-items:start; }
+    .timeline-num { width:34px; height:34px; border-radius:10px; display:grid; place-items:center; font-weight:900; background:var(--panel); border:1px solid var(--line); }
+
+    .faq button {
+      width:100%; text-align:left; border:1px solid var(--line); background:var(--panel); color:var(--text);
+      min-height:52px; padding:14px 16px; border-radius:12px; font-weight:900;
+    }
+    .faq-answer { display:none; padding:12px 14px 4px; color:var(--muted); }
+    .faq-item.open .faq-answer { display:block; }
+
+    .footer { padding:34px 0 50px; color:var(--muted); font-size:.9rem; }
+    .footer-inner { border-top:1px solid var(--line); padding-top:20px; display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+
+    .modal-backdrop {
+      position:fixed; inset:0; z-index:100; background:rgba(0,0,0,.72); display:none; place-items:center; padding:18px;
+    }
+    .modal-backdrop.open { display:grid; }
+    .modal { width:min(720px,100%); max-height:88vh; overflow:auto; padding:24px; }
+    .modal h3 { font-size:1.8rem; margin:0 0 10px; }
+    .script { font-size:1.08rem; color:#d8e4e8; }
+
+    .toast {
+      position:fixed; right:18px; bottom:18px; z-index:120; display:none;
+      background:#0f1c24; border:1px solid var(--line); color:var(--text);
+      padding:12px 14px; border-radius:12px; box-shadow:var(--shadow);
+    }
+    .toast.show { display:block; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .proof-grid { grid-template-columns:1fr; }
+      .grid-3 { grid-template-columns:1fr 1fr; }
+      .grid-2 { grid-template-columns:1fr; }
+      .nav-actions .btn-ghost { display:none; }
+    }
+    @media (max-width: 620px) {
+      .shell { width:min(100% - 18px, 1180px); }
+      .hero { padding-top:22px; }
+      .hero-main { padding:22px; }
+      h1 { font-size:clamp(2.7rem,18vw,4.4rem); }
+      .stat-grid, .grid-3 { grid-template-columns:1fr; }
+      .pitch { grid-template-columns:1fr; }
+      .nav-inner { min-height:58px; }
+      .brand-copy span { max-width:170px; }
+      .hero-cta .btn { flex:1 1 100%; }
+      .nav-actions .btn { min-height:40px; padding:0 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="shell nav-inner">
+      <div class="brand">
+        <div class="brand-mark">KEC</div>
+        <div class="brand-copy">
+          <strong>Recruiting Hub</strong>
+          <span>Kitchen Exhaust Cleaning • Overnight Operations</span>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-ghost" data-scroll="#what">What we do</button>
+        <button class="btn btn-primary" data-open="pitchModal">30-sec pitch</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="shell hero-grid">
+        <article class="card hero-main">
+          <div class="eyebrow">Commercial Kitchen Exhaust Cleaning</div>
+          <h1>Want a real job with a path up?</h1>
+          <p class="lead">I run overnight KEC field operations. I hire, train, manage, inspect the work, track performance, handle problems, and make the call on who stays on the team. This site shows exactly what the work is and what I expect.</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" data-open="pitchModal">Show them the 30-second version</button>
+            <button class="btn" data-scroll="#candidate">I'm interested</button>
+          </div>
+        </article>
+
+        <aside class="card stat-grid">
+          <div class="stat">
+            <div class="k">Schedule</div>
+            <div class="v">Overnight field service</div>
+            <div class="s">Restaurants are serviced while kitchens are closed.</div>
+          </div>
+          <div class="stat">
+            <div class="k">Work</div>
+            <div class="v">Physical + technical</div>
+            <div class="s">Hot water, grease, ladders, equipment, chemistry and detail.</div>
+          </div>
+          <div class="stat">
+            <div class="k">Management</div>
+            <div class="v">I run the operation</div>
+            <div class="s">Hiring, training, QA, discipline, crew coverage and accountability.</div>
+          </div>
+          <div class="stat">
+            <div class="k">Path</div>
+            <div class="v">Tech → Lead</div>
+            <div class="s">Reliable people can earn more responsibility.</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="what">
+      <div class="shell">
+        <div class="section-head">
+          <div class="eyebrow">The job</div>
+          <h2>What we actually do</h2>
+          <p>This is commercial Kitchen Exhaust Cleaning (KEC). Crews service restaurant exhaust systems overnight and leave documented proof that the accessible system was cleaned correctly.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card info">
+            <span class="badge b-cyan">FIELD SERVICE</span>
+            <h3>Clean the exhaust system</h3>
+            <p>Accessible hood/canopy areas, filter zones, plenum, duct access, exhaust fan and affected work areas are cleaned using commercial hot-water pressure-washing equipment and related tools.</p>
+          </article>
+          <article class="card info">
+            <span class="badge b-green">PROOF</span>
+            <h3>Document the work</h3>
+            <p>Before, after and deficiency photos are part of the job. Evidence matters because quality has to be verifiable—not just claimed.</p>
+          </article>
+          <article class="card info">
+            <span class="badge b-yellow">QA</span>
+            <h3>Pass inspection</h3>
+            <p>Jobs are reviewed for cleaning quality, correct photos, timing, deficiencies, completion status and whether the documentation matches what actually happened.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell">
+        <div class="section-head">
+          <div class="eyebrow">How the operation runs</div>
+          <h2>Schedule → Execute → Document → Verify → Improve</h2>
+        </div>
+        <div class="flow" aria-label="KEC operating flow">
+          <div class="flow-step"><strong>Schedule</strong><span>Jobs assigned to crews.</span></div>
+          <div class="flow-step"><strong>Execute</strong><span>Perform the cleaning.</span></div>
+          <div class="flow-step"><strong>Document</strong><span>Capture job evidence.</span></div>
+          <div class="flow-step"><strong>Verify</strong><span>QA checks the work.</span></div>
+          <div class="flow-step"><strong>Score</strong><span>Performance is measured.</span></div>
+          <div class="flow-step"><strong>Coach</strong><span>Weaknesses get addressed.</span></div>
+          <div class="flow-step"><strong>Correct</strong><span>Problems get action.</span></div>
+          <div class="flow-step"><strong>Improve</strong><span>The next night runs better.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell grid-2">
+        <article class="card role-card">
+          <span class="badge b-pink">MY ROLE</span>
+          <h2 style="margin:10px 0 0;">What I do</h2>
+          <ul>
+            <li>Interview and hire candidates for the operation.</li>
+            <li>Train technicians and decide whether they are ready.</li>
+            <li>Assign crews and solve coverage problems.</li>
+            <li>Review work quality and photographic evidence.</li>
+            <li>Monitor productivity, downtime and recurring problems.</li>
+            <li>Coach people who can improve.</li>
+            <li>Discipline people who fail the standard.</li>
+            <li>Terminate people who cannot or will not meet expectations.</li>
+          </ul>
+        </article>
+        <article class="card role-card">
+          <span class="badge b-green">WHAT I EXPECT</span>
+          <h2 style="margin:10px 0 0;">Who succeeds here</h2>
+          <ul>
+            <li>Shows up when expected and communicates early if there is a problem.</li>
+            <li>Can handle physical overnight work.</li>
+            <li>Learns equipment, procedures and property-protection standards.</li>
+            <li>Works safely around ladders, hot water, chemicals and grease.</li>
+            <li>Takes correct before/after/deficiency photos.</li>
+            <li>Does not falsify work, photos or job information.</li>
+            <li>Tells the truth when something goes wrong.</li>
+            <li>Can eventually be trusted to lead another technician.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell proof-grid">
+        <article class="card proof-list">
+          <div class="section-head" style="margin-bottom:8px;">
+            <div class="eyebrow">The management system</div>
+            <h2>Not just pressure washing</h2>
+          </div>
+          <div class="proof-row"><span class="dot" style="background:var(--cyan)"></span><div><strong>FieldPulse</strong><div style="color:var(--muted)">Job status, work-order activity and revenue tracking.</div></div></div>
+          <div class="proof-row"><span class="dot" style="background:var(--green)"></span><div><strong>mytechpix</strong><div style="color:var(--muted)">Before, after and deficiency photographic evidence.</div></div></div>
+          <div class="proof-row"><span class="dot" style="background:var(--yellow)"></span><div><strong>Crew performance</strong><div style="color:var(--muted)">Quality, productivity, downtime, revenue and recurring issues.</div></div></div>
+          <div class="proof-row"><span class="dot" style="background:var(--pink)"></span><div><strong>Training + QA</strong><div style="color:var(--muted)">Repeated weaknesses become coaching, retraining, promotion decisions or corrective action.</div></div></div>
+        </article>
+
+        <article class="card proof-list">
+          <div class="section-head" style="margin-bottom:8px;">
+            <div class="eyebrow">Photo system</div>
+            <h2>Evidence has meaning</h2>
+          </div>
+          <div class="proof-row"><span class="dot" style="background:#3f8cff"></span><div><strong>Blue = Before</strong><div style="color:var(--muted)">Shows the condition before work starts.</div></div></div>
+          <div class="proof-row"><span class="dot" style="background:#27d16f"></span><div><strong>Green = After</strong><div style="color:var(--muted)">Shows the cleaned result.</div></div></div>
+          <div class="proof-row"><span class="dot" style="background:#ff4d5f"></span><div><strong>Red = Deficiency</strong><div style="color:var(--muted)">Flags a condition that needs documentation or attention.</div></div></div>
+          <div class="proof-row"><span class="dot" style="background:#889aa5"></span><div><strong>Timing matters</strong><div style="color:var(--muted)">Photo timing, job duration and downtime can reveal operational problems.</div></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell">
+        <div class="section-head">
+          <div class="eyebrow">Candidate path</div>
+          <h2>What happens if you're interested</h2>
+        </div>
+        <div class="card candidate">
+          <div class="timeline">
+            <div class="timeline-item"><div class="timeline-num">1</div><div><strong>Talk</strong><div style="color:var(--muted)">You learn what the work actually is and ask questions.</div></div></div>
+            <div class="timeline-item"><div class="timeline-num">2</div><div><strong>Interview</strong><div style="color:var(--muted)">I evaluate reliability, attitude, work history and whether the overnight environment fits.</div></div></div>
+            <div class="timeline-item"><div class="timeline-num">3</div><div><strong>Training</strong><div style="color:var(--muted)">You learn the KEC process, tools, documentation and quality standard.</div></div></div>
+            <div class="timeline-item"><div class="timeline-num">4</div><div><strong>Field readiness</strong><div style="color:var(--muted)">You prove you can perform safely and consistently.</div></div></div>
+            <div class="timeline-item"><div class="timeline-num">5</div><div><strong>Growth</strong><div style="color:var(--muted)">Reliable technicians can earn more responsibility and move toward leadership.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="candidate">
+      <div class="shell grid-2">
+        <article class="card candidate">
+          <div class="section-head">
+            <div class="eyebrow">Interested?</div>
+            <h2>Candidate quick form</h2>
+            <p>Entries are stored locally on this device only (browser localStorage) — nothing is sent to a server. Show this screen to the hiring manager so your info gets recorded.</p>
+          </div>
+          <form id="candidateForm">
+            <label>Name<input id="name" name="name" autocomplete="name" required /></label>
+            <label>Phone<input id="phone" name="phone" autocomplete="tel" inputmode="tel" required /></label>
+            <label>Can you work overnight?
+              <select id="overnight" name="overnight" required>
+                <option value="">Choose</option>
+                <option>Yes</option>
+                <option>No</option>
+                <option>Need details</option>
+              </select>
+            </label>
+            <label>Why are you interested?<textarea id="why" name="why" placeholder="Short answer is fine."></textarea></label>
+            <button class="btn btn-primary" type="submit">Save candidate</button>
+          </form>
+        </article>
+
+        <article class="card candidate">
+          <div class="section-head">
+            <div class="eyebrow">Fast qualification</div>
+            <h2>Three questions I care about</h2>
+          </div>
+          <div class="faq">
+            <div class="faq-item"><button type="button">1. Will you show up?</button><div class="faq-answer">Reliability matters more than talking a good game. Overnight operations collapse if people disappear or oversleep.</div></div>
+            <div class="faq-item"><button type="button">2. Will you tell the truth?</button><div class="faq-answer">Mistakes can be fixed. Falsifying photos, work or job information destroys trust and creates risk for the entire operation.</div></div>
+            <div class="faq-item"><button type="button">3. Can you learn the standard?</button><div class="faq-answer">The work is teachable. The goal is to become safe, consistent, efficient, accountable and eventually capable of leading.</div></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <div>KEC Recruiting Hub • Mobile-first role explainer • NEX•US</div>
+      <div>Built for direct recruiting conversations, interviews and technician onboarding.</div>
+      <div style="flex-basis:100%;font-size:.72rem;opacity:.75">Psst — tap the KEC badge up top five times. DoubleA hid something there; no, it will not do your shift for you.</div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="pitchModal" role="dialog" aria-modal="true" aria-labelledby="pitchTitle">
+    <div class="card modal">
+      <div class="eyebrow">30-second pitch</div>
+      <h3 id="pitchTitle">Hand them the phone and say this.</h3>
+      <p class="script">We clean commercial kitchen exhaust systems overnight for restaurants. The work is physical, dirty, technical and important. I run the crews, train people, inspect the jobs, track performance, handle problems, and make hiring and firing decisions. If you show up, work safely, follow the process, document your work correctly and learn the system, there is room to move up.</p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;">
+        <button class="btn btn-primary" data-scroll-modal="#candidate">I'm interested</button>
+        <button class="btn" data-close="pitchModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const $ = (s, scope = document) => scope.querySelector(s);
+    const $$ = (s, scope = document) => [...scope.querySelectorAll(s)];
+
+    function showToast(message) {
+      const toast = $('#toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    $$('[data-scroll]').forEach(btn => btn.addEventListener('click', () => {
+      const target = $(btn.dataset.scroll);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }));
+
+    $$('[data-open]').forEach(btn => btn.addEventListener('click', () => {
+      const modal = document.getElementById(btn.dataset.open);
+      if (modal) modal.classList.add('open');
+    }));
+
+    $$('[data-close]').forEach(btn => btn.addEventListener('click', () => {
+      const modal = document.getElementById(btn.dataset.close);
+      if (modal) modal.classList.remove('open');
+    }));
+
+    $$('[data-scroll-modal]').forEach(btn => btn.addEventListener('click', () => {
+      const modal = btn.closest('.modal-backdrop');
+      if (modal) modal.classList.remove('open');
+      const target = $(btn.dataset.scrollModal);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }));
+
+    $$('.modal-backdrop').forEach(backdrop => backdrop.addEventListener('click', e => {
+      if (e.target === backdrop) backdrop.classList.remove('open');
+    }));
+
+    $$('.faq-item button').forEach(btn => btn.addEventListener('click', () => {
+      btn.closest('.faq-item').classList.toggle('open');
+    }));
+
+    let __eggTaps = 0;
+    $('.brand-mark').addEventListener('click', () => {
+      if (++__eggTaps >= 5) { __eggTaps = 0; showToast("DoubleA says: grease don't lie, and neither do your before photos. Now show up on time."); }
+    });
+
+    const form = $('#candidateForm');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const candidate = {
+        name: $('#name').value.trim(),
+        phone: $('#phone').value.trim(),
+        overnight: $('#overnight').value,
+        why: $('#why').value.trim(),
+        createdAt: new Date().toISOString()
+      };
+      if (!candidate.name || !candidate.phone || !candidate.overnight) {
+        showToast('Complete the required fields.');
+        return;
+      }
+      const current = JSON.parse(localStorage.getItem('kecCandidates') || '[]');
+      current.push(candidate);
+      localStorage.setItem('kecCandidates', JSON.stringify(current.slice(-50)));
+      form.reset();
+      showToast('Candidate saved on this device.');
+    });
+  </script>
+</body>
+</html>

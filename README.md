@@ -1,5 +1,9 @@
 # Hood Boss KEC Recruiting Hub
 
+**Live:** https://hood-boss-kec-recruiting-hub.netlify.app/
+
+The live site is team-gated — you will be asked to log in before it opens. That gate is intentional; it is not a public link to hand to candidates without the team login.
+
 A mobile\-first recruiting and role\-explainer microsite for a commercial **Kitchen Exhaust Cleaning &#40;KEC&#41;** operation\.
 
 This project is designed for real\-world, fast recruiting conversations — including situations where you meet a promising candidate unexpectedly and need to explain the job clearly from your phone in under a minute\.
@@ -19,7 +23,7 @@ This project is designed for real\-world, fast recruiting conversations — incl
   - crew performance
   - training and coaching
 - Includes a local candidate\-interest form
-- Saves demo candidate entries in `localStorage`
+- Saves candidate entries in `localStorage` on this device only (no backend — nothing is sent to a server)
 - Works as a static site on GitHub Pages, Netlify or any basic web host
 
 ## Why this exists
@@ -125,12 +129,12 @@ A production version can connect the form to:
 ## Repository structure
 
 ```text
-kec-recruiting-hub/
-├── index.html
-├── README.md
-├── LICENSE
-├── .gitignore
-└── netlify.toml
+Ready4work/
+├── index.html          (the recruiting hub page)
+├── index 2.html        (legacy copy the page was built from — kept until removed by hand)
+├── manifest.json
+├── icons/              (favicon.ico, favicon-192.png, favicon-512.png, apple-touch-icon.png)
+└── README.md
 ```
 
 ## License
